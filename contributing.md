@@ -30,7 +30,7 @@ Before you begin, ensure you have the following installed:
 2. **Clone your fork**
    ```bash
    git clone https://github.com/Ndelelo/Student-Attendance-Management-System.git
-   cd student-attendance-system
+   cd Student-Attendance-Management-System
    ```
 
 3. **Set up a virtual environment**
