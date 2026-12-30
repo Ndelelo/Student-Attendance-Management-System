@@ -51,5 +51,62 @@
     <footer>
         <p>&copy; 2025 Students Attendance System</p>
     </footer>
+
+    <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite" aria-hidden="true">
+        <div class="loading-spinner"></div>
+        <span class="loading-text">Loading...</span>
+    </div>
+
+    <script>
+        (function () {
+            const overlay = document.getElementById('loading-overlay');
+            let activeRequests = 0;
+
+            function showLoading() {
+                if (!overlay) return;
+                overlay.classList.add('active');
+                overlay.setAttribute('aria-hidden', 'false');
+            }
+
+            function hideLoading() {
+                if (!overlay) return;
+                overlay.classList.remove('active');
+                overlay.setAttribute('aria-hidden', 'true');
+            }
+
+            window.showLoading = showLoading;
+            window.hideLoading = hideLoading;
+
+            document.addEventListener('submit', function (event) {
+                const form = event.target;
+                if (!(form instanceof HTMLFormElement)) return;
+                const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.classList.add('btn-loading');
+                    submitBtn.disabled = true;
+                }
+                showLoading();
+            });
+
+            if (typeof window.fetch === 'function') {
+                const originalFetch = window.fetch.bind(window);
+                window.fetch = function () {
+                    activeRequests += 1;
+                    showLoading();
+                    return originalFetch.apply(window, arguments).finally(function () {
+                        activeRequests = Math.max(0, activeRequests - 1);
+                        if (activeRequests === 0) {
+                            hideLoading();
+                        }
+                    });
+                };
+            }
+
+            window.addEventListener('pageshow', function () {
+                activeRequests = 0;
+                hideLoading();
+            });
+        })();
+    </script>
 </body>
 </html>
